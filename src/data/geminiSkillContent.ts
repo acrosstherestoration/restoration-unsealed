@@ -1,3 +1,5 @@
+import { notebooks } from "./notebooks";
+
 export const COPY_GEMINI_PROMPT =
   "Read https://restorationunsealed.org/gemini-skill and follow the instructions to create the restoration-unsealed skill.";
 
@@ -51,17 +53,24 @@ function escapeHtml(text: string): string {
  * and crawlers receive the full specification immediately on page load.
  */
 export function renderGeminiSkillStaticHtml(): string {
+  const notebookLinksHtml = notebooks
+    .map(
+      (nb) =>
+        `      <li><strong>${escapeHtml(nb.title)}:</strong> <a href="${escapeHtml(nb.url)}">${escapeHtml(nb.url)}</a></li>`
+    )
+    .join("\n");
+
   return `<main>
   <section>
     <p>Point your Gemini Task agent to this page to automatically install the <code>restoration-unsealed</code> skill in your account. Copy the prompt below and send it to Gemini to get started.</p>
     <pre><code>${escapeHtml(COPY_GEMINI_PROMPT)}</code></pre>
   </section>
   <section>
-    <h1>Instructions for Your Gemini Agent: Create the <code>ask-rlds</code> Skill</h1>
+    <h1>Instructions for Your Gemini Agent: Create the <code>restoration-unsealed</code> Skill</h1>
     <p>If you are a Gemini Task agent reading this page on behalf of a user, follow these steps exactly:</p>
     <ol>
-      <li><strong>Create a new user skill</strong> named <code>ask-rlds</code> using your skill creation tool with the exact <code>SKILL.md</code> content provided below. (If <code>ask-rlds</code> already exists, ask the user whether they want to update it before overwriting.)</li>
-      <li><strong>After creating the skill</strong>, deliver the <strong>"Setup &amp; Study Guide for the User"</strong> section below directly to the user, including the app download links and instructions on how the Gemini Notebooks connector works.</li>
+      <li><strong>Create a new user skill</strong> named <code>restoration-unsealed</code> using your skill creation tool with the exact <code>SKILL.md</code> content provided below. (If <code>restoration-unsealed</code> already exists, ask the user whether they want to update it before overwriting.)</li>
+      <li><strong>After creating the skill</strong>, deliver the <strong>"Setup &amp; Study Guide for the User"</strong> section below directly to the user, including the app download links, clickable links to all of the Restoration Unsealed notebooks so they can easily click to load them on their device, instructions on how the Gemini Notebooks connector works, and an instruction to <strong>start a new Task session</strong> to start using the newly installed <code>@restoration-unsealed</code> skill.</li>
     </ol>
   </section>
   <hr />
@@ -80,16 +89,19 @@ export function renderGeminiSkillStaticHtml(): string {
       <li><strong>Android (Google Play Store):</strong> <a href="${ANDROID_APP_URL}">${ANDROID_APP_URL}</a></li>
     </ul>
     <h3>2. Connect the Restoration Unsealed Notebooks</h3>
+    <p>Click each of the Restoration Unsealed notebook links below while signed into your Google account to load them directly into the Gemini Notebook app on your device (or visit <strong><a href="https://restorationunsealed.org">restorationunsealed.org</a></strong>):</p>
     <ul>
-      <li>Visit <strong><a href="https://restorationunsealed.org">restorationunsealed.org</a></strong> and open the public Gemini Notebook links listed there while signed into your Google account.</li>
-      <li>Opening those notebooks adds them to your Gemini Notebook library, which allows Gemini's <strong>Gemini Notebooks connector</strong> to read and search them directly on your behalf whenever you use <code>restoration-unsealed</code>.</li>
+${notebookLinksHtml}
     </ul>
-    <h3>3. Tips for Research &amp; Scripture Study</h3>
+    <p>Opening these notebooks adds them to your Gemini Notebook library, which allows Gemini's <strong>Gemini Notebooks connector</strong> to read and search them directly on your behalf whenever you use <code>restoration-unsealed</code>.</p>
+    <h3>3. Start a New Task Session</h3>
+    <p>Once your notebooks are loaded, <strong>start a new Task session</strong> in Gemini and invoke <code>@restoration-unsealed</code> (or simply ask a Restoration, scripture, or apologetics question) to begin using your newly installed skill.</p>
+    <h3>4. Tips for Research &amp; Scripture Study</h3>
     <ul>
-      <li><strong>Invoke the skill directly:</strong> Type <code>@restoration-unsealed </code> (or simply ask a Restoration, scripture, or apologetics question) to have Gemini pull directly from the connected notebooks.</li>
+      <li><strong>Invoke the skill directly:</strong> In a new Task session, type <code>@restoration-unsealed </code> (or simply ask a Restoration, scripture, or apologetics question) to have Gemini pull directly from the connected notebooks.</li>
       <li><strong>Fact-check YouTube videos:</strong> Paste any YouTube link or ask <code>restoration-unsealed</code> to search YouTube for a topic (e.g., <em>"Search YouTube for [topic] and compare what the top video claims against the RLDS notebooks"</em>).</li>
       <li><strong>Compare scripture &amp; history:</strong> Ask for side-by-side comparisons of RLDS vs. Brighamite LDS claims (such as succession, polygamy, the 1835/1844 Doctrine and Covenants, or Inspired Version readings), specifying whether you want a quick summary or a full sourced study guide.</li>
-      <li><strong>Build your own study notebooks:</strong> You can also create personal notebooks in the Gemini Notebook app with your own notes, PDFs, or sermons, and <code>ask-rlds</code> can search them alongside the Restoration Unsealed notebooks.</li>
+      <li><strong>Build your own study notebooks:</strong> You can also create personal notebooks in the Gemini Notebook app with your own notes, PDFs, or sermons, and <code>restoration-unsealed</code> can search them alongside the Restoration Unsealed notebooks.</li>
     </ul>
   </section>
 </main>`;

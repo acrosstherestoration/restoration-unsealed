@@ -6,6 +6,7 @@ import {
   IOS_APP_URL,
   SKILL_MD_CONTENT,
 } from "../data/geminiSkillContent";
+import { notebooks } from "../data/notebooks";
 
 interface GeminiSkillPageProps {
   onNavigateHome: (e: MouseEvent<HTMLAnchorElement>) => void;
@@ -115,7 +116,7 @@ export function GeminiSkillPage({ onNavigateHome }: GeminiSkillPageProps) {
           className="text-3xl sm:text-4xl font-serif text-ink leading-tight mb-5 text-balance"
         >
           Instructions for Your Gemini Agent: Create the{" "}
-          <code className="font-mono text-[0.85em] text-olive">ask-rlds</code> Skill
+          <code className="font-mono text-[0.85em] text-olive">restoration-unsealed</code> Skill
         </h1>
 
         <p className="text-base leading-relaxed text-ink/85 mb-6">
@@ -126,7 +127,7 @@ export function GeminiSkillPage({ onNavigateHome }: GeminiSkillPageProps) {
           <li>
             <strong>Create a new user skill</strong> named{" "}
             <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
-              ask-rlds
+              restoration-unsealed
             </code>{" "}
             using your skill creation tool with the exact{" "}
             <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
@@ -134,13 +135,18 @@ export function GeminiSkillPage({ onNavigateHome }: GeminiSkillPageProps) {
             </code>{" "}
             content provided below. (If{" "}
             <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
-              ask-rlds
+              restoration-unsealed
             </code>{" "}
             already exists, ask the user whether they want to update it before overwriting.)
           </li>
           <li>
             <strong>After creating the skill</strong>, deliver the{" "}
-            <strong>"Setup &amp; Study Guide for the User"</strong> section below directly to the user, including the app download links and instructions on how the Gemini Notebooks connector works.
+            <strong>&quot;Setup &amp; Study Guide for the User&quot;</strong> section below directly to the user, including the app download links, clickable links to all of the Restoration Unsealed notebooks so they can easily click to load them on their device, instructions on how the Gemini Notebooks connector works, and an instruction to{" "}
+            <strong>start a new Task session</strong> to start using the newly installed{" "}
+            <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
+              @restoration-unsealed
+            </code>{" "}
+            skill.
           </li>
         </ol>
       </section>
@@ -244,38 +250,65 @@ export function GeminiSkillPage({ onNavigateHome }: GeminiSkillPageProps) {
           <h3 className="text-xl font-serif text-gold">
             2. Connect the Restoration Unsealed Notebooks
           </h3>
+          <p className="text-base leading-relaxed text-ink/85">
+            Click each of the Restoration Unsealed notebook links below while signed into your Google account to load them directly into the Gemini Notebook app on your device (or browse them anytime at{" "}
+            <strong>
+              <a
+                href="https://restorationunsealed.org"
+                onClick={onNavigateHome}
+                className="text-olive hover:text-gold underline underline-offset-4 transition-colors"
+              >
+                restorationunsealed.org
+              </a>
+            </strong>
+            ):
+          </p>
           <ul className="list-disc list-outside ml-6 space-y-3 text-base leading-relaxed text-ink/85">
-            <li>
-              Visit{" "}
-              <strong>
+            {notebooks.map((notebook) => (
+              <li key={notebook.url}>
+                <strong>{notebook.title}:</strong>{" "}
                 <a
-                  href="https://restorationunsealed.org"
-                  onClick={onNavigateHome}
-                  className="text-olive hover:text-gold underline underline-offset-4 transition-colors"
+                  href={notebook.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-olive hover:text-gold underline underline-offset-4 break-all transition-colors"
                 >
-                  restorationunsealed.org
+                  <span>{notebook.url}</span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 </a>
-              </strong>{" "}
-              and open the public Gemini Notebook links listed there while signed into your Google account.
-            </li>
-            <li>
-              Opening those notebooks adds them to your Gemini Notebook library, which allows Gemini&apos;s{" "}
-              <strong>Gemini Notebooks connector</strong> to read and search them directly on your behalf whenever you use{" "}
-              <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
-                restoration-unsealed
-              </code>
-              .
-            </li>
+              </li>
+            ))}
           </ul>
+          <p className="text-base leading-relaxed text-ink/85">
+            Opening these notebooks adds them to your Gemini Notebook library, which allows Gemini&apos;s{" "}
+            <strong>Gemini Notebooks connector</strong> to read and search them directly on your behalf whenever you use{" "}
+            <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
+              restoration-unsealed
+            </code>
+            .
+          </p>
         </div>
 
         <div className="space-y-3">
           <h3 className="text-xl font-serif text-gold">
-            3. Tips for Research &amp; Scripture Study
+            3. Start a New Task Session
+          </h3>
+          <p className="text-base leading-relaxed text-ink/85">
+            Once your notebooks are loaded, <strong>start a new Task session</strong> in Gemini and invoke{" "}
+            <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
+              @restoration-unsealed
+            </code>{" "}
+            (or simply ask a Restoration, scripture, or apologetics question) to start using your newly installed skill.
+          </p>
+        </div>
+
+        <div className="space-y-3">
+          <h3 className="text-xl font-serif text-gold">
+            4. Tips for Research &amp; Scripture Study
           </h3>
           <ul className="list-disc list-outside ml-6 space-y-3 text-base leading-relaxed text-ink/85">
             <li>
-              <strong>Invoke the skill directly:</strong> Type{" "}
+              <strong>Invoke the skill directly:</strong> In a new Task session, type{" "}
               <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
                 @restoration-unsealed{" "}
               </code>{" "}
@@ -298,7 +331,7 @@ export function GeminiSkillPage({ onNavigateHome }: GeminiSkillPageProps) {
             <li>
               <strong>Build your own study notebooks:</strong> You can also create personal notebooks in the Gemini Notebook app with your own notes, PDFs, or sermons, and{" "}
               <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
-                ask-rlds
+                restoration-unsealed
               </code>{" "}
               can search them alongside the Restoration Unsealed notebooks.
             </li>
