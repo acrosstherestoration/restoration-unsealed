@@ -1,8 +1,14 @@
-import { ChevronDown, AlertTriangle, Sun, Moon } from "lucide-react";
+import { AlertTriangle, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
-import { useState, ReactNode, useEffect } from "react";
+import { useState, ReactNode, useEffect, MouseEvent } from "react";
 import { notebooks } from "./data/notebooks";
 import { NotebookCard } from "./components/NotebookCard";
+import { GeminiSkillPage } from "./pages/GeminiSkillPage";
+
+function normalizePathname(pathname: string): string {
+  const trimmed = pathname.replace(/\/+$/, "");
+  return trimmed === "" ? "/" : trimmed;
+}
 
 const Accordion = ({ title, content }: { title: string; content: ReactNode }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -56,7 +62,50 @@ export default function App() {
     }
   }, [isDarkMode]);
 
+  const [currentPath, setCurrentPath] = useState(() => {
+    if (typeof window !== "undefined") {
+      return normalizePathname(window.location.pathname);
+    }
+    return "/";
+  });
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setCurrentPath(normalizePathname(window.location.pathname));
+    };
+    window.addEventListener("popstate", handlePopState);
+    return () => window.removeEventListener("popstate", handlePopState);
+  }, []);
+
+  useEffect(() => {
+    if (currentPath === "/gemini-skill") {
+      document.title = "Gemini Skill (restoration-unsealed) | Restoration Unsealed";
+    } else {
+      document.title = "Restoration Unsealed";
+    }
+  }, [currentPath]);
+
+  const navigate = (to: string) => (e: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      e.metaKey ||
+      e.ctrlKey ||
+      e.shiftKey ||
+      e.altKey ||
+      e.button !== 0
+    ) {
+      return;
+    }
+    e.preventDefault();
+    const targetPath = normalizePathname(to);
+    if (targetPath !== currentPath) {
+      window.history.pushState({}, "", targetPath);
+      setCurrentPath(targetPath);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   const toggleDarkMode = () => setIsDarkMode(!isDarkMode);
+  const isGeminiSkillRoute = currentPath === "/gemini-skill";
 
   return (
     <div className="min-h-screen selection:bg-gold selection:text-white pb-20 font-sans bg-paper text-ink transition-colors duration-300">
@@ -64,7 +113,7 @@ export default function App() {
       <div className="fixed top-6 right-6 z-50">
         <button
           onClick={toggleDarkMode}
-          className="w-11 h-11 flex items-center justify-center rounded-full bg-paper border border-brand-border shadow-md hover:shadow-lg transition-all duration-300 group"
+          className="w-11 h-11 flex items-center justify-center rounded-full bg-paper border border-brand-border shadow-md hover:shadow-lg transition-all duration-300 group cursor-pointer"
           aria-label="Toggle Dark Mode"
         >
           {isDarkMode ? (
@@ -83,12 +132,42 @@ export default function App() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.6 }}
           >
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight font-serif leading-tight">
-              Restoration Unsealed
-            </h1>
+            {isGeminiSkillRoute ? (
+              <a
+                href="/"
+                onClick={navigate("/")}
+                className="block text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight font-serif leading-tight hover:text-gold transition-colors"
+              >
+                Restoration Unsealed
+              </a>
+            ) : (
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight font-serif leading-tight">
+                Restoration Unsealed
+              </h1>
+            )}
             <p className="text-xs sm:text-sm font-bold uppercase tracking-[2px] text-olive mt-2">
-              Research Hub for RLDS History & Theology
+              Research Hub for RLDS History &amp; Theology
             </p>
+            <nav aria-label="Primary navigation" className="mt-4 flex items-center gap-6 text-xs font-bold uppercase tracking-widest">
+              <a
+                href="/"
+                onClick={navigate("/")}
+                className={`whitespace-nowrap shrink-0 transition-colors hover:text-gold ${
+                  !isGeminiSkillRoute ? "text-gold underline underline-offset-4" : "text-ink/70"
+                }`}
+              >
+                Research Hub
+              </a>
+              <a
+                href="/gemini-skill"
+                onClick={navigate("/gemini-skill")}
+                className={`whitespace-nowrap shrink-0 transition-colors hover:text-gold ${
+                  isGeminiSkillRoute ? "text-gold underline underline-offset-4" : "text-ink/70"
+                }`}
+              >
+                Gemini Skill
+              </a>
+            </nav>
           </motion.div>
         </div>
         
@@ -102,12 +181,15 @@ export default function App() {
               "...using the things of this world in the manner designed of God, that the places where [the saints] occupy may shine as Zion"
             </p>
             <p className="mt-1 text-xs font-bold">
-              — D&C 128:8c
+              — D&amp;C 128:8c
             </p>
           </motion.div>
         </div>
       </header>
 
+      {isGeminiSkillRoute ? (
+        <GeminiSkillPage onNavigateHome={navigate("/")} />
+      ) : (
       <main className="max-w-7xl mx-auto px-6">
         {/* Welcome/Intro Section */}
         <section className="mb-24">
@@ -147,7 +229,7 @@ export default function App() {
             >
               <div className="absolute inset-0 bg-gold/5 -rotate-2 group-hover:rotate-0 transition-transform duration-700 rounded-sm"></div>
               <img 
-                src="first_vision.png"
+                src="/first_vision.png"
                 alt="First Vision of the Restoration" 
                 className="relative z-10 w-full h-auto rounded-sm shadow-2xl border border-brand-border grayscale-[20%] hover:grayscale-0 transition-all duration-700"
                 referrerPolicy="no-referrer"
@@ -344,9 +426,26 @@ export default function App() {
           </div>
         </section>
       </main>
+      )}
 
-      <footer className="max-w-7xl mx-auto px-6 mt-16 flex flex-col sm:flex-row justify-between items-center text-[10px] text-ink/40 uppercase tracking-widest gap-4">
+      <footer className="max-w-7xl mx-auto px-6 mt-16 pt-8 border-t border-brand-border/40 flex flex-col sm:flex-row justify-between items-center text-[10px] text-ink/50 uppercase tracking-widest gap-4">
         <span>Restoration Research Digital Archive &bull; 2026</span>
+        <nav aria-label="Footer navigation" className="flex items-center gap-6">
+          <a
+            href="/"
+            onClick={navigate("/")}
+            className="hover:text-gold transition-colors whitespace-nowrap"
+          >
+            Research Hub
+          </a>
+          <a
+            href="/gemini-skill"
+            onClick={navigate("/gemini-skill")}
+            className="hover:text-gold transition-colors whitespace-nowrap"
+          >
+            Gemini Skill
+          </a>
+        </nav>
       </footer>
     </div>
   );
