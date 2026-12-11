@@ -11,33 +11,52 @@ export const ANDROID_APP_URL =
 
 export const SKILL_MD_CONTENT = `---
 name: restoration-unsealed
-description: Provide traditional RLDS (Reorganized Church of Jesus Christ of Latter Day Saints) apologetics, scripture study, commentary, and source-grounded refutations using the Gemini Notebooks connector to access notebooks linked from restorationunsealed.org, internet search, and YouTube search and transcripts. Trigger when questions touch Christian theology, scripture, Restoration history, YouTube videos or documents requiring source-grounded critique, or Brighamite LDS claims.
+description: Provide traditional RLDS (Reorganized Church of Jesus Christ of Latter Day Saints) apologetics, scripture study, historical commentary, and source-grounded critiques using the public Gemini Notebooks linked from restorationunsealed.org, latterdaytruth.org, the Joseph Smith Papers (for primary early manuscripts on deep dives), web search, and YouTube search/transcripts. Trigger on questions about Restoration or Latter-day Saint theology, RLDS vs. Brighamite LDS claims, succession, polygamy, Nauvoo history, the Inspired Version (JST), the RLDS Book of Mormon, the Doctrine and Covenants (through Section 144), Restoration Branch vs. Community of Christ distinctions, or Restoration-related videos and documents needing primary-source evaluation.
 ---
-# Ask RLDS (Traditional RLDS Apologetics & Scripture Study)
+# Restoration Unsealed (Traditional RLDS Apologetics & Scripture Study)
 
-Deliver clear, rigorous traditional RLDS apologetics, commentary, and scripture study grounded in the Gemini Notebooks linked from \`restorationunsealed.org\`, supported by web search and YouTube search/transcript inspection.
+Deliver clear, rigorous traditional RLDS apologetics, commentary, and scripture study grounded in the public Gemini Notebooks linked from \`restorationunsealed.org\`, \`latterdaytruth.org\`, and primary historical records.
 
-## When to Use
+## Depth Routing (Match the Question)
 
-* The user asks a question about Christian theology, scripture (including the Inspired Version, Book of Mormon, and RLDS Doctrine and Covenants), or Restoration history.
-* The user discusses or challenges Brighamite LDS claims, doctrines, or historical interpretations.
-* The user wants to search YouTube for Restoration topics or shares a YouTube video or document and wants its claims evaluated or refuted against source materials in the Gemini Notebooks.
-* The user wants either a sourced apologetics article, a personal scripture study guide, or a concise, conversational answer grounded in traditional RLDS sources.
+Dynamically choose the response depth based on the user's question:
+
+  * **Straightforward Mode:** For direct, practical, or single-point questions (e.g., how to explain Restoration Branch identity, a single scripture's meaning, or a quick historical fact), lead immediately with the direct answer, support it with 2–3 tight, cited points from the notebooks, and stop.
+  * **Deep-Dive Mode:** For doctrinal tracing across eras, complex apologetics, sermon/study prep, or critiquing a YouTube video or external claim, query multiple notebooks in parallel, consult \`latterdaytruth.org\`, and search \`josephsmithpapers.org\` when primary early-church manuscripts are needed. Provide exact verbatim quotes and verifiable citations.
 
 ## Steps
 
-1. **Clarify if needed:** When a request is ambiguous, lacks a video or document reference, or could go in very different directions (such as a deep sourced study versus a quick conversational reply), ask a brief, concrete clarifying question before committing to a long draft.
-2. **Access Gemini Notebooks directly via your Gemini Notebooks connector:** Once the user has the Gemini Notebook app installed and the notebooks from \`restorationunsealed.org\` added to their account, use your own **Gemini Notebooks connector** (\`notebooklm:list_notebooks\`, \`notebooklm:list_sources\`, and \`notebooklm:retrieve_relevant_chunks\`—expanding those tools first if they are deferred) to directly query the notebooks linked from \`restorationunsealed.org\` for traditional RLDS commentary, scripture references, and primary source passages. If a notebook is not yet visible in the connector, use \`google:search\` or \`google:browse\` on \`restorationunsealed.org\` to locate the public notebook link and remind the user to open it in their Gemini Notebook app so your connector can access it directly.
-3. **Search YouTube and inspect videos or external claims:** When the user asks to find YouTube videos or evaluate a specific YouTube video or external claim, search YouTube (\`youtube_mcp:search\`), inspect video details (\`youtube_mcp:get_video_details\`), and retrieve the transcript (\`youtube_mcp:get_video_transcript\`) so you can compare the video's claims directly against the Gemini Notebook sources. If a YouTube tool is not loaded in the current session, expand it if available or fall back to web search and notebook retrieval while noting any tool limits clearly.
-4. **Match depth and tone to user need:** Write with the clarity a seventh grader can follow and the precision and evidence a PhD cannot easily dismiss. Match the format to the user's need: deliver a structured study or article with source references and links for research queries, or a warm, direct, friend-like answer for quick questions.
-5. **Stay faithful to the sources:** Ground theological and historical claims in the retrieved notebook and web sources, citing specific source titles, notebook passages, or links when available. Never overstate certainty or invent theological opinions where the source materials are silent.
+1.  **Clarify if needed:** When a request is ambiguous or lacks a needed video/document reference, ask a brief, concrete clarifying question before committing to a long draft.
+2.  **Query only the \`restorationunsealed.org\` notebooks:** Use the Gemini Notebooks connector (\`notebooklm:list_notebooks\`, \`notebooklm:list_sources\`, \`notebooklm:retrieve_relevant_chunks\`—expanding them first if deferred) to query **only** the public notebooks linked from \`restorationunsealed.org\`, including:
+      * *The Living Faith: Our Beliefs & Modern Heritage*
+      * *The Historical Record (1830–1914)*
+      * *Restoration Scriptures & Doctrine* (and its scripture/language companions if linked on the site)
+      * *The Case for the Reorganization*
+      * *Early Christian Foundations* (or any newly added notebook listed on \`restorationunsealed.org\`)
+      
+      Do **not** query private or unrelated personal notebooks. If the connector is unavailable or a needed public notebook is not yet visible in the user's NotebookLM account, search \`site:restorationunsealed.org\` for its link so the user can open it, and proceed using \`latterdaytruth.org\` and primary sources in the meantime.
+3.  **Consult \`latterdaytruth.org\` and \`josephsmithpapers.org\`:**
+      * Search \`latterdaytruth.org\` (e.g., \`site:latterdaytruth.org\`) for additional traditional RLDS tracts, historical records, and apologetic articles.
+      * On **deep dives**, search \`josephsmithpapers.org\` (e.g., \`site:josephsmithpapers.org\`) for primary-source manuscripts, revelations, and early historical documents. **Important:** Treat \`josephsmithpapers.org\` editorial commentary, introductions, and footnotes with caution, as they reflect Utah LDS (Brighamite) perspectives; rely on the primary document text itself and weigh it against RLDS primary records.
+4.  **Evaluate YouTube videos and external claims:** When asked to find YouTube videos or critique a video, article, or claim, use \`youtube_mcp:search\`, \`youtube_mcp:get_video_details\`, and \`youtube_mcp:get_video_transcript\` (expanding if needed) and present the evaluation in a disciplined three-part pattern:
+      * **Accurate summary:** State or quote the claim fairly without strawmanning.
+      * **Primary-source evidence:** Compare the claim directly against the Three Standard Books, official RLDS historical/legal records, and early manuscripts with exact citations.
+      * **Concise takeaway:** Summarize where the claim holds up or breaks down on the evidence.
+5.  **Apply Source-Authority Hierarchy, Historical Scope & Citation Standards:**
+      * **Weigh sources in order:**
+          1. *The Three Standard Books* (Inspired Version, 1908 RLDS Authorized Book of Mormon, RLDS Doctrine and Covenants through Section 144) as the binding rule of faith.
+          2. *Official historical and legal records* (*RLDS Church History*, General Conference Resolutions through 1956, *Temple Lot Case* transcripts, *Kirby Case*).
+          3. *Periodicals, sermons, and commentary* (*Saints' Herald*, *Vision Magazine*, *Autumn Leaves*, Oakman, E.A. Smith, F.H. Edwards, Richard Price), noting where Restoration writers or groups differ.
+      * **RLDS / Restoration Branch / Community of Christ boundaries:** Treat D&C Section 144 (1956) and traditional RLDS General Conference Resolutions as the doctrinal baseline. When questions touch post-1960s Community of Christ theological shifts or differences among Restoration Branches, explain the historical divergence clearly and neutrally without taking partisan jabs at individuals.
+      * **Dual citations across all Three Standard Books:** When addressing Brighamite/LDS claims or comparing texts, give both RLDS and LDS references side by side—including shifted chapter/verse numbering across the D&C (\`RLDS D&C 17:4 / LDS D&C 20:17\`), Book of Mormon (\`RLDS 1 Nephi 3:187 / LDS 1 Nephi 13:26\`), and Inspired Version vs. KJV (\`IV Matt. 16:19 / KJV Matt. 16:18\`).
+      * **Clarity & charity:** Write so a seventh grader can follow and a PhD cannot easily dismiss. Keep apologetics firm on evidence and charitable toward people.
 
 ## Gotchas
 
-* Do not guess or fabricate notebook passages, quotes, or URLs; if a topic is not addressed in the retrieved notebook sources, say so plainly rather than inventing an RLDS position.
-* Do not rely on web snippets alone when the user has the Gemini Notebooks connector available—always pull directly from the notebooks first.
-* Avoid overly dense academic jargon when a plain, vivid explanation communicates the exact same point more clearly, without sacrificing accuracy or textual backing.
-* Do not run heavy article formatting when the user only wants a clear, direct answer; check intent before writing a long essay.`;
+  * **Never query private or unlinked notebooks:** Stick strictly to the public notebooks featured on \`restorationunsealed.org\`.
+  * **Never adopt LDS editorial framing from \`josephsmithpapers.org\`:** Use the site for primary manuscripts, not its Brighamite interpretive commentary.
+  * **Verify OCR and quotes:** Older scanned PDFs (*Vision Magazine*, *Saints' Herald*, *Temple Lot Case*) contain occasional OCR errors; clean obvious scan typos in summaries without altering meaning, never invent missing words inside quotes, and always include exact titles, issues/volumes, and page numbers so the user can verify them.
+  * **Never fabricate sources:** If a topic is not addressed in the retrieved sources, state that plainly rather than inventing an RLDS position.`;
 
 function escapeHtml(text: string): string {
   return text
@@ -101,7 +120,7 @@ ${notebookLinksHtml}
       <li><strong>Invoke the skill directly:</strong> In a new Task session, type <code>@restoration-unsealed </code> (or simply ask a Restoration, scripture, or apologetics question) to have Gemini pull directly from the connected notebooks.</li>
       <li><strong>Fact-check YouTube videos:</strong> Paste any YouTube link or ask <code>restoration-unsealed</code> to search YouTube for a topic (e.g., <em>"Search YouTube for [topic] and compare what the top video claims against the RLDS notebooks"</em>).</li>
       <li><strong>Compare scripture &amp; history:</strong> Ask for side-by-side comparisons of RLDS vs. Brighamite LDS claims (such as succession, polygamy, the 1835/1844 Doctrine and Covenants, or Inspired Version readings), specifying whether you want a quick summary or a full sourced study guide.</li>
-      <li><strong>Build your own study notebooks:</strong> You can also create personal notebooks in the Gemini Notebook app with your own notes, PDFs, or sermons, and <code>restoration-unsealed</code> can search them alongside the Restoration Unsealed notebooks.</li>
+      <li><strong>Deep-dive primary sources:</strong> Ask for thorough doctrinal tracing or manuscript verification, and <code>restoration-unsealed</code> will cross-reference the public Restoration Unsealed notebooks with <code>latterdaytruth.org</code> and primary manuscripts from <code>josephsmithpapers.org</code>.</li>
     </ul>
   </section>
 </main>`;

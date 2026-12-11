@@ -329,11 +329,19 @@ export function GeminiSkillPage({ onNavigateHome }: GeminiSkillPageProps) {
               <strong>Compare scripture &amp; history:</strong> Ask for side-by-side comparisons of RLDS vs. Brighamite LDS claims (such as succession, polygamy, the 1835/1844 Doctrine and Covenants, or Inspired Version readings), specifying whether you want a quick summary or a full sourced study guide.
             </li>
             <li>
-              <strong>Build your own study notebooks:</strong> You can also create personal notebooks in the Gemini Notebook app with your own notes, PDFs, or sermons, and{" "}
+              <strong>Deep-dive primary sources:</strong> Ask for thorough doctrinal tracing or manuscript verification, and{" "}
               <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
                 restoration-unsealed
               </code>{" "}
-              can search them alongside the Restoration Unsealed notebooks.
+              will cross-reference the public Restoration Unsealed notebooks with{" "}
+              <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
+                latterdaytruth.org
+              </code>{" "}
+              and primary manuscripts from{" "}
+              <code className="font-mono text-sm px-1.5 py-0.5 bg-brand-accent/50 border border-brand-border rounded-sm">
+                josephsmithpapers.org
+              </code>
+              .
             </li>
           </ul>
         </div>
